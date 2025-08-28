@@ -1,0 +1,7 @@
+requests
+psycopg2-binary
+python-dotenv
+apache-airflow
+apache-airflow-providers-postgres
+apache-airflow-providers-http
+
