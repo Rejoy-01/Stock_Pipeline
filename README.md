@@ -59,72 +59,7 @@ Stock_Pipeline/
 └── README.md             
 ```
 
-## What the Pipeline Does
 
-### 1. Data Fetching (`fetch_and_store_stock_data`)
-- Fetches IBM stock data from Alpha Vantage API
-- Handles API rate limits and errors
-- Processes JSON response into structured data
-- Stores data in PostgreSQL with UPSERT logic
-
-### 2. Data Validation (`validate_data_quality`)
-- Checks data completeness and quality
-- Validates date ranges and symbol coverage
-- Reports missing or insufficient data
-
-### 3. Notification (`send_notification`)
-- Generates execution reports
-- Logs pipeline results and statistics
-
-## Database Schema
-
-The pipeline creates and populates a `stock_data` table:
-
-```sql
-CREATE TABLE stock_data (
-    symbol VARCHAR(10) NOT NULL,
-    date DATE NOT NULL,
-    open_price DECIMAL(10,4),
-    high_price DECIMAL(10,4),
-    low_price DECIMAL(10,4),
-    close_price DECIMAL(10,4),
-    volume BIGINT,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (symbol, date)
-);
-```
-
-## Testing Instructions
-
-### Manual Testing
-```bash
-# 1. Test API connection
-docker-compose exec airflow-webserver python -c "
-import os
-import requests
-from dotenv import load_dotenv
-load_dotenv()
-api_key = os.getenv('ALPHA_VANTAGE_KEY')
-url = f'https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=IBM&apikey={api_key}&outputsize=compact'
-response = requests.get(url)
-print('API Status:', response.status_code)
-data = response.json()
-print('Response keys:', list(data.keys())[:3])
-"
-
-# 2. Test database connection
-docker-compose exec postgres psql -U airflow -d stocks -c "SELECT COUNT(*) FROM stock_data;"
-
-# 3. Test pipeline script
-docker-compose exec airflow-webserver python /opt/airflow/scripts/stocks.py
-```
-
-### Airflow DAG Testing
-1. Open http://localhost:8080
-2. Find `stock_data_pipeline` DAG
-3. Click "Trigger DAG" to run manually
-4. Monitor execution in the Airflow UI
 
 
 
