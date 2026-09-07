@@ -63,6 +63,13 @@ Stock_Pipeline/
 
 
 
-
+| Types | Unit | Gross Weight (GW) | Gross Volume (GV) | Volumetric Weight (VW) | W/M | Chargeable Weight |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Sea FCL** | SI | Total Weight in KG | `(L/100) * (B/100) * (H/100) * QTY` in CBM | | | |
+| | US | Total Weight in lb | `(L * B * H * QTY) / 1728` in CBF | | | |
+| **Sea LCL** | SI | Total Weight in KG | `(L/100) * (B/100) * (H/100) * QTY` in CBM | | `GW/1000 > GV ? GW/1000 : GV` | |
+| | US | Total Weight in lb | `(L * B * H * QTY) / 1728` in CBF | | `GW/62.42 > GV ? GW/62.42 : GV` | |
+| **Air** | SI | Total Weight in KG | `(L/100) * (B/100) * (H/100) * QTY` in CBM | `CBM * 1000 / 6` | | `GW > VW ? GW : VW` |
+| | US | Total Weight in lb | `(L * B * H * QTY) / 1728` in CBF | `CBF * 10.41` | | `GW > VW ? GW : VW` |
 
 
